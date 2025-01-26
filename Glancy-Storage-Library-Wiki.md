@@ -55,10 +55,14 @@ import { Glancy } from 'glancy';
 
 const storage = new Glancy({
   namespace: 'myApp',
-  encryptionKey: 'mySecretKey',
+  encryption: {
+    enabled: true,
+    key: 'mySecretKey'
+  },
   compress: true,
   defaultTTL: 3600000, // 1 hour
 });
+
 
 // Set a value
 storage.set('user', { name: 'John Doe', age: 30 });
@@ -80,7 +84,10 @@ storage.remove('user');
 ```typescript
 const storage = new Glancy({
   namespace: 'myApp',
-  encryptionKey: 'mySecretKey',
+  encryption: {
+    enabled: true,
+    key: 'mySecretKey'
+  },
   compress: true,
   defaultTTL: 3600000, // 1 hour
 });
